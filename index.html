@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>杰贝阿里保税区车辆入区与出区操作培训</title>
+  <style>
+    :root {
+      --ink: #14211f;
+      --ink-soft: #34433f;
+      --muted: #67736f;
+      --paper: #ffffff;
+      --canvas: #f3f6f4;
+      --line: #dbe2df;
+      --line-strong: #c5d0cc;
+      --teal: #08776c;
+      --teal-dark: #075e57;
+      --teal-pale: #e7f4f1;
+      --amber: #aa6b00;
+      --amber-pale: #fff4d9;
+      --coral: #bd4c3c;
+      --coral-pale: #fff0ed;
+      --navy: #244b69;
+      --content-max: 1600px;
+      --page-gutter: clamp(18px, 2.5vw, 48px);
+      --shadow: 0 18px 48px rgba(25, 46, 40, 0.10);
+      --shadow-soft: 0 8px 24px rgba(25, 46, 40, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    button, a { font: inherit; letter-spacing: 0; }
+    button { color: inherit; }
+    svg { display: block; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid rgba(8, 119, 108, 0.28); outline-offset: 3px; }
+
+    .page-header {
+      position: sticky;
+      z-index: 40;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding-block: 10px;
+      padding-inline: max(var(--page-gutter), calc((100vw - var(--content-max)) / 2));
+      border-bottom: 1px solid rgba(219, 226, 223, 0.9);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 7px;
+      color: var(--paper);
+      background: var(--teal-dark);
+    }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong, .brand-copy span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .brand-copy strong { font-size: 14px; line-height: 1.3; }
+    .brand-copy span { color: var(--muted); font-size: 11px; }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .header-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink-soft);
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .header-chip::before { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); content: ""; }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      width: min(var(--content-max), calc(100% - 2 * var(--page-gutter)));
+      margin: 0 auto;
+      padding: 38px 0 26px;
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 10px; font-size: 34px; line-height: 1.25; letter-spacing: 0; }
+    .intro-copy { max-width: 760px; }
+    .intro-copy > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .case-identity {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      min-width: 360px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow-soft);
+    }
+    .identity-item { padding: 14px 16px; }
+    .identity-item:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+    .identity-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .identity-item span, .identity-item strong { display: block; }
+    .identity-item span { color: var(--muted); font-size: 11px; }
+    .identity-item strong { margin-top: 2px; font-size: 13px; }
+
+    main { padding-bottom: 68px; }
+    .training-panel { width: min(var(--content-max), calc(100% - 2 * var(--page-gutter))); margin: 0 auto 22px; }
+    .panel-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+    .panel-head h2 { margin-bottom: 3px; font-size: 22px; letter-spacing: 0; }
+    .panel-head p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .panel-kicker { color: var(--teal); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+
+    .console {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 9px 18px;
+      color: #dce9e6;
+      background: #173c37;
+    }
+    .console-title { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; }
+    .console-title svg { color: #62c9bb; }
+    .console-status { display: flex; gap: 18px; color: #a9c0bb; font-size: 11px; }
+    .console-status strong { color: var(--paper); }
+
+    .process-scroller { overflow-x: auto; padding: 8px 20px 0; scrollbar-width: thin; }
+    .process-track { --vehicle-x: 76px; position: relative; min-width: 1120px; padding: 52px 0 0; }
+    .track-line, .track-progress { position: absolute; z-index: 0; top: 76px; left: 7.14%; height: 2px; }
+    .track-line { right: 7.14%; background: var(--line-strong); }
+    .track-progress { width: 0; background: var(--teal); transition: width 520ms cubic-bezier(.2,.7,.2,1); }
+    .vehicle-marker {
+      position: absolute;
+      z-index: 4;
+      top: 10px;
+      left: var(--vehicle-x);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      color: var(--paper);
+      background: var(--coral);
+      box-shadow: 0 8px 20px rgba(189, 76, 60, 0.28);
+      transform: translateX(-50%);
+      transition: left 520ms cubic-bezier(.2,.7,.2,1);
+    }
+    .vehicle-marker::after { position: absolute; top: 39px; width: 2px; height: 17px; background: var(--coral); content: ""; }
+    .process-nodes { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .process-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      padding: 0 7px 18px;
+      border: 0;
+      background: transparent;
+      text-align: center;
+      cursor: pointer;
+    }
+    .node-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 9px;
+      border: 2px solid var(--line-strong);
+      border-radius: 7px;
+      color: var(--muted);
+      background: var(--paper);
+      box-shadow: 0 4px 12px rgba(25, 46, 40, 0.05);
+      transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+    .process-node:hover .node-icon { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+    .process-node.is-complete .node-icon { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+    .process-node.is-active .node-icon { border-color: var(--teal-dark); color: var(--paper); background: var(--teal-dark); box-shadow: 0 8px 18px rgba(7, 94, 87, 0.22); }
+    .process-node strong { display: block; min-height: 42px; font-size: 13px; line-height: 1.45; }
+    .process-node small { display: block; color: var(--muted); font-size: 10px; }
+    .process-node.is-active strong { color: var(--teal-dark); }
+
+    .stage-workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, .7fr); border-top: 1px solid var(--line); }
+    .stage-detail { min-width: 0; padding: 26px 28px; }
+    .stage-heading { display: flex; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .stage-heading h3 { margin-bottom: 5px; font-size: 23px; letter-spacing: 0; }
+    .stage-heading p { margin-bottom: 0; color: var(--muted); }
+    .step-counter { min-width: 92px; color: var(--teal); text-align: right; }
+    .step-counter strong { font: 800 34px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .step-counter span { color: var(--muted); font-size: 11px; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+    .fact { min-width: 0; padding: 14px 16px; }
+    .fact + .fact { border-inline-start: 1px solid var(--line); }
+    .fact span, .fact strong { display: block; }
+    .fact span { margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+    .fact strong { font-size: 13px; line-height: 1.55; }
+    .focus-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 13px 15px; border-inline-start: 3px solid var(--amber); background: var(--amber-pale); }
+    .focus-note svg { flex: 0 0 auto; margin-top: 2px; color: var(--amber); }
+    .focus-note span { font-size: 13px; }
+
+    .current-material { display: flex; flex-direction: column; min-width: 0; padding: 26px; border-inline-start: 1px solid var(--line); background: #f8faf9; }
+    .current-material-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .current-material-head span:first-child { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .status-badge { padding: 4px 7px; border-radius: 4px; color: var(--teal-dark); background: var(--teal-pale); font-size: 10px; font-weight: 800; }
+    .status-badge.is-missing { color: var(--amber); background: var(--amber-pale); }
+    .status-badge.is-sample { color: var(--navy); background: #e9f0f5; }
+    .file-focus {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+      text-align: left;
+    }
+    button.file-focus { cursor: pointer; }
+    button.file-focus:hover { border-color: var(--teal); box-shadow: var(--shadow-soft); }
+    .file-focus.is-missing { border-style: dashed; color: var(--muted); background: transparent; }
+    .file-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 54px;
+      flex: 0 0 auto;
+      border-radius: 5px;
+      color: var(--paper);
+      background: var(--navy);
+    }
+    .file-focus.is-missing .file-icon { color: var(--amber); background: var(--amber-pale); }
+    .file-copy { min-width: 0; }
+    .file-copy strong, .file-copy span { display: block; }
+    .file-copy strong { overflow-wrap: anywhere; font-size: 13px; }
+    .file-copy span { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .material-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .step-attachments { display: grid; gap: 10px; }
+    .step-attachments .file-focus { min-height: 82px; flex: initial; }
+    .step-attachments .file-icon { width: 40px; height: 46px; }
+    .material-relation {
+      display: inline-flex;
+      align-items: center;
+      align-self: stretch;
+      justify-content: center;
+      width: 74px;
+      flex: 0 0 74px;
+      border-inline-end: 1px solid var(--line);
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .step-attachments .file-focus { overflow: hidden; padding: 0 14px 0 0; }
+    .step-attachments .file-icon { margin-inline-start: 2px; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 66px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--line);
+      background: #f8faf9;
+    }
+    .control-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .control-button:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); }
+    .control-button:disabled { opacity: .4; cursor: not-allowed; }
+    .control-button.primary { width: 46px; height: 46px; border-color: var(--teal-dark); color: var(--paper); background: var(--teal-dark); }
+    .control-label { min-width: 116px; color: var(--muted); font-size: 11px; text-align: center; }
+    .control-label strong { display: block; color: var(--ink); font-size: 12px; }
+
+    .materials-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--line); gap: 1px; }
+    .material-card { position: relative; min-width: 0; min-height: 162px; padding: 20px; background: var(--paper); }
+    .material-card.is-current::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--teal); content: ""; }
+    .material-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .material-top .file-icon { width: 38px; height: 44px; }
+    .material-number { color: var(--line-strong); font: 800 19px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .material-card h3 { margin: 13px 0 3px; overflow-wrap: anywhere; font-size: 14px; }
+    .material-card p { margin-bottom: 13px; color: var(--muted); font-size: 11px; }
+    .open-file-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      color: var(--teal-dark);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .material-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    .missing-label { display: inline-flex; align-items: center; gap: 6px; color: var(--amber); font-size: 11px; font-weight: 800; }
+
+    .check-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+    .check-group { min-width: 0; padding: 22px 24px 2px 0; }
+    .check-group + .check-group { padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+    .check-title { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+    .check-title svg { color: var(--teal); }
+    .check-title h3 { margin: 0; font-size: 15px; }
+    .check-list { margin: 0; padding: 0; list-style: none; }
+    .check-list li { position: relative; margin-bottom: 10px; padding-inline-start: 20px; color: var(--ink-soft); font-size: 12px; }
+    .check-list li::before { position: absolute; top: 7px; inset-inline-start: 0; width: 8px; height: 8px; border: 2px solid var(--teal); border-radius: 50%; content: ""; }
+    .risk-strip { display: grid; grid-template-columns: auto 1fr; gap: 14px; margin-top: 20px; padding: 15px 18px; border: 1px solid #eec8c1; color: #74362d; background: var(--coral-pale); }
+    .risk-strip svg { color: var(--coral); }
+    .risk-strip strong { display: block; margin-bottom: 2px; }
+    .risk-strip p { margin: 0; font-size: 12px; }
+
+    .pdf-modal {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 3vh 3vw;
+      background: rgba(13, 26, 23, .82);
+    }
+    .pdf-modal.is-open { display: grid; }
+    .pdf-shell { display: flex; flex-direction: column; width: 90vw; height: 88vh; max-width: 1500px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); background: #263632; box-shadow: 0 28px 80px rgba(0,0,0,.34); }
+    .pdf-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 8px 12px 8px 18px; color: var(--paper); background: #17302c; }
+    .pdf-title { min-width: 0; }
+    .pdf-title strong, .pdf-title span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .pdf-title strong { font-size: 13px; }
+    .pdf-title span { color: #a9c0bb; font-size: 10px; }
+    .pdf-actions { display: flex; align-items: center; gap: 8px; }
+    .pdf-actions a, .pdf-actions button { display: inline-flex; align-items: center; justify-content: center; height: 34px; border: 1px solid rgba(255,255,255,.24); border-radius: 5px; color: var(--paper); background: transparent; text-decoration: none; cursor: pointer; }
+    .pdf-actions a { gap: 6px; padding: 0 10px; font-size: 11px; }
+    .pdf-actions button { width: 34px; padding: 0; }
+    #pdfViewer { flex: 1; width: 100%; min-height: 0; border: 0; background: #d8dddb; }
+
+    @media (max-width: 1200px) {
+      .materials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .intro { display: block; }
+      .case-identity { width: 100%; min-width: 0; margin-top: 22px; }
+      .stage-workspace { grid-template-columns: 1fr; }
+      .current-material { border-top: 1px solid var(--line); border-inline-start: 0; }
+      .materials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .check-layout { grid-template-columns: 1fr; }
+      .check-group, .check-group + .check-group { padding: 18px 0 4px; border-inline-start: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 760px) {
+      :root { --page-gutter: 12px; }
+      .page-header { min-height: 58px; padding-inline: 14px; }
+      .brand-copy span, .header-chip:first-child { display: none; }
+      .header-chip { min-height: 30px; padding: 5px 8px; }
+      .intro { padding: 28px 0 20px; }
+      h1 { font-size: 26px; }
+      .intro-copy > p:last-child { font-size: 14px; }
+      .training-panel { width: min(var(--content-max), calc(100% - 2 * var(--page-gutter))); }
+      .panel-head { display: block; }
+      .console-status span:first-child { display: none; }
+      .stage-detail, .current-material { padding: 20px; }
+      .stage-heading { align-items: flex-start; }
+      .stage-heading h3 { font-size: 19px; }
+      .facts { grid-template-columns: 1fr; }
+      .fact + .fact { border-top: 1px solid var(--line); border-inline-start: 0; }
+      .controls { position: sticky; bottom: 0; z-index: 20; }
+      .control-label { min-width: 92px; }
+      .materials-grid { grid-template-columns: 1fr; }
+      .material-card { min-height: 150px; }
+      .material-relation { width: 66px; flex-basis: 66px; }
+      .risk-strip { grid-template-columns: 1fr; }
+      .pdf-modal { padding: 0; }
+      .pdf-shell { width: 100vw; height: 100vh; }
+      .pdf-actions a span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      body { background: var(--paper); font-size: 11pt; }
+      .page-header, .controls, .open-file-button, .pdf-modal { display: none !important; }
+      .intro { padding-top: 20px; }
+      .training-panel { width: 100%; break-inside: avoid; }
+      .console { box-shadow: none; }
+      .process-scroller { overflow: visible; }
+      .process-track { min-width: 0; }
+      .materials-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18M5 11V6l7-3 7 3v5M7 11v8m5-8v8m5-8v8M4 21h16"/></svg>
+      </span>
+      <span class="brand-copy"><strong>杰贝阿里保税区操作培训</strong><span>JEBEL ALI FREE ZONE / VEHICLE OPERATION</span></span>
+    </div>
+    <div class="header-meta">
+      <span class="header-chip">培训材料 10 份</span>
+      <span class="header-chip">极氪 9X</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">Interactive Training Console</p>
+      <h1>一辆车从抵港到完成出区</h1>
+      <p>以极氪 9X 实际单证为案例，通过人工可控的节点流转，同步理解车辆状态、责任方、必备文件和现场核对要点。</p>
+    </div>
+    <div class="case-identity" aria-label="培训案例信息">
+      <div class="identity-item"><span>车型</span><strong>极氪 9X</strong></div>
+      <div class="identity-item"><span>数量</span><strong>1 UNIT</strong></div>
+      <div class="identity-item"><span>提单号</span><strong>LIJEB125AD021</strong></div>
+      <div class="identity-item"><span>VIN</span><strong>L6T795ND4SN140282</strong></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="training-panel" data-training-panel="process" aria-labelledby="processTitle">
+      <div class="panel-head">
+        <div><span class="panel-kicker">01 / Process Console</span><h2 id="processTitle">流程演示台</h2><p>点击任意节点，或使用控制条演示车辆流转。</p></div>
+      </div>
+
+      <div class="console">
+        <div class="console-bar">
+          <span class="console-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v16H3zM7 8h4m-4 4h10m-10 4h7"/></svg>
+            VEHICLE FLOW CONTROL
+          </span>
+          <span class="console-status"><span>案例批次 <strong>LIJEB125AD021</strong></span><span>当前状态 <strong id="consoleState">车辆抵港</strong></span></span>
+        </div>
+
+        <div class="process-scroller" id="processScroller">
+          <div class="process-track" id="processTrack">
+            <div class="track-line" aria-hidden="true"></div>
+            <div class="track-progress" id="trackProgress" aria-hidden="true"></div>
+            <div class="vehicle-marker" data-vehicle-marker="true" aria-label="当前车辆位置">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 17-2-2v-4l2.2-5h13.6l2.2 5v4l-2 2M5 11h14M7 14h.01M17 14h.01M6 17v2m12-2v2"/><path d="M7 6 8 3h8l1 3"/></svg>
+            </div>
+            <div class="process-nodes" aria-label="流程节点">
+              <button class="process-node" type="button" data-process-step="0" aria-label="车辆抵港">
+                <span class="node-icon"><svg data-step-icon="ship" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 21c.6.5 1.4.8 2.2.8s1.6-.3 2.2-.8c.6.5 1.4.8 2.2.8s1.6-.3 2.2-.8c.6.5 1.4.8 2.2.8s1.6-.3 2.2-.8c.6.5 1.4.8 2.2.8s1.6-.3 2.2-.8M4 18l-1-6h18l-2 6M6 12V6h12v6M9 6V3h6v3"/></svg></span>
+                <strong>车辆抵港</strong><small>ARRIVAL</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="1" aria-label="换取提货单">
+                <span class="node-icon"><svg data-step-icon="file-check" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 15l2 2 5-5"/></svg></span>
+                <strong>换取 D/O</strong><small>DELIVERY ORDER</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="2" aria-label="保税入区申报">
+                <span class="node-icon"><svg data-step-icon="landmark" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18"/></svg></span>
+                <strong>保税入区申报</strong><small>INBOUND BOE</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="3" aria-label="仓库验收入库">
+                <span class="node-icon"><svg data-step-icon="warehouse" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 10h.01M12 10h.01M17 10h.01"/></svg></span>
+                <strong>转运验收入库</strong><small>WAREHOUSING</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="4" aria-label="客户资料与商业单据">
+                <span class="node-icon"><svg data-step-icon="building-2" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M6 21V5l6-3 6 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg></span>
+                <strong>客户资料与单据</strong><small>CUSTOMER DOCS</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="5" aria-label="出区清关与 BOE 回传">
+                <span class="node-icon"><svg data-step-icon="files" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 2H6a2 2 0 0 0-2 2v13M14 7h6v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5V2l6 5M11 13h5m-5 4h5"/></svg></span>
+                <strong>出区清关与 BOE</strong><small>OUTBOUND BOE</small>
+              </button>
+              <button class="process-node" type="button" data-process-step="6" aria-label="提车授权与出库交付">
+                <span class="node-icon"><svg data-step-icon="car-front" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 17-2-2v-4l2.2-5h13.6l2.2 5v4l-2 2M5 11h14M7 14h.01M17 14h.01M6 17v2m12-2v2"/><path d="M7 6 8 3h8l1 3"/></svg></span>
+                <strong>提车授权与交付</strong><small>HANDOVER</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-workspace">
+          <article class="stage-detail" aria-live="polite">
+            <div class="stage-heading">
+              <div><p class="eyebrow" id="stageLabel">STEP 01 / ARRIVAL</p><h3 id="stageTitle">车辆抵达杰贝阿里港</h3><p id="stageDescription">车辆已卸至码头堆场，开始校验提单与实车信息。</p></div>
+              <div class="step-counter"><strong id="stepNumber">01</strong><span> / 07 STEP</span></div>
+            </div>
+            <div class="facts">
+              <div class="fact"><span>责任方</span><strong id="stageOwner">船公司 / 码头</strong></div>
+              <div class="fact"><span>关键输入</span><strong id="stageInput">电放提单</strong></div>
+              <div class="fact"><span>节点产出</span><strong id="stageOutput">车辆进入码头堆场</strong></div>
+            </div>
+            <div class="focus-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
+              <span><strong>核对重点：</strong><span id="stageTip">确认船名、B/L No.、VIN、件数和卸货港完全一致。</span></span>
+            </div>
+          </article>
+
+          <aside class="current-material" aria-live="polite">
+            <div class="current-material-head"><span>当前节点文件关系</span><span class="status-badge" id="currentMaterialStatus">1 份关联材料</span></div>
+            <div class="step-attachments" id="stepAttachments"></div>
+            <p class="material-note" id="currentMaterialNote">此节点仅用提单核对到港车辆；提单在下一节点用于换取 D/O。</p>
+          </aside>
+        </div>
+
+        <div class="controls" aria-label="流程演示控制">
+          <button class="control-button" id="resetButton" type="button" title="重置流程" aria-label="重置流程"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+          <button class="control-button" id="previousButton" type="button" title="上一步" aria-label="上一步"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="control-label"><strong id="controlState">人工控制</strong><span id="controlHint">节点 1 / 7</span></span>
+          <button class="control-button primary" id="playButton" type="button" title="播放流程" aria-label="播放流程"><svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="control-button" id="nextButton" type="button" title="下一步" aria-label="下一步"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="training-panel" data-training-panel="materials" aria-labelledby="materialsTitle">
+      <div class="panel-head">
+        <div><span class="panel-kicker">02 / Source Files</span><h2 id="materialsTitle">材料库</h2><p>按节点展示文件用途；重复出现表示该文件在后续节点被继续使用或审核。</p></div>
+      </div>
+      <div class="materials-grid">
+        <article class="material-card" data-material-status="available" data-material-index="0">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 14h8m-8 4h5"/></svg></span><span class="material-number">01</span></div>
+          <h3>电放提单 / Surrendered B/L</h3><p><strong>抵港核对</strong>：确认 B/L No.、VIN、数量和目的港；下一节点用于换取 D/O。</p>
+          <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-surrendered-bl.pdf" data-pdf-title="LIJEB125AD021 电放提单"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>预览原始 PDF</button>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="1">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 15l2 2 5-5"/></svg></span><span class="material-number">02</span></div>
+          <h3>D/O 换单材料 <span class="status-badge is-sample">含其他车辆样例</span></h3><p><strong>使用与产出</strong>：货代凭 B/L 和授权文件换取 D/O。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-surrendered-bl.pdf" data-pdf-title="LIJEB125AD021 电放提单"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看 B/L</button>
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB105AB030-do-authorization-sample.pdf" data-pdf-title="LIJEB105AB030 D/O 授权文件（其他车辆样例）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看授权文件</button>
+            <button class="open-file-button" type="button" data-pdf="assets/public-delivery-order-sample.pdf" data-pdf-title="Delivery Order 公开空白样表"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看 D/O 样表</button>
+          </div>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="2">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18"/></svg></span><span class="material-number">03</span></div>
+          <h3>入区申报材料 <span class="status-badge is-sample">其他车辆 BOE</span></h3><p><strong>使用与产出</strong>：使用 PL、Invoice 和 D/O 申报，由海关生成入区 BOE。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-pl.pdf" data-pdf-title="LIJEB125AD021 Packing List"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看 PL</button>
+            <button class="open-file-button" type="button" data-pdf="assets/3020003597726-inbound-boe-sample.pdf" data-pdf-title="3020003597726 入区 BOE（其他车辆样例）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看入区 BOE</button>
+          </div>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="3">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 14h8m-8 4h5"/></svg></span><span class="material-number">04</span></div>
+          <h3>转运与仓库验收</h3><p><strong>使用材料</strong>：入区 BOE 是保税转运依据，PL 用于验收 VIN、车型和数量。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/3020003597726-inbound-boe-sample.pdf" data-pdf-title="3020003597726 入区 BOE（其他车辆样例）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看入区 BOE</button>
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-pl.pdf" data-pdf-title="LIJEB125AD021 Packing List"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看 PL</button>
+          </div>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="4">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M6 21V5l6-3 6 3v16M9 9h.01M15 9h.01M10 21v-4h4v4"/></svg></span><span class="material-number">05</span></div>
+          <h3>客户资料与商业单据</h3><p><strong>客户提供</strong>营业执照与受让方信息；仓库再出具 PL / Invoice / Delivery Advice。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/new-style-logistics-business-license.pdf" data-pdf-title="NEW STYLE LOGISTICS L.L.C (BRANCH) 营业执照"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看客户营业执照</button>
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-pl-inv-da.pdf" data-pdf-title="LIJEB125AD021 PL / Invoice / Delivery Advice"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2h5"/></svg>查看商业单据包</button>
+          </div>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="5">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18"/><path d="m9 14 2 2 4-4"/></svg></span><span class="material-number">06</span></div>
+          <h3>出区清关与 BOE 回传</h3><p><strong>回传审核</strong>：客户使用商业单据清关，将出区 BOE 回传仓库审核。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/LIJEB125AD021-pl-inv-da.pdf" data-pdf-title="LIJEB125AD021 PL / Invoice / Delivery Advice"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2h5"/></svg>查看清关输入材料</button>
+            <button class="open-file-button" type="button" data-pdf="assets/5020003633626-outbound-boe.pdf" data-pdf-title="5020003633626 出区 BOE"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2h5"/></svg>查看出区 BOE</button>
+          </div>
+        </article>
+        <article class="material-card" data-material-status="available" data-material-index="6">
+          <div class="material-top"><span class="file-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8m-8 4h5M17 16l2 2 3-4"/></svg></span><span class="material-number">07</span></div>
+          <h3>放车指令与提车人信息</h3><p>仓库放车的最终授权与身份核验材料，需同时核对指令内容和提车人信息。</p>
+          <div class="material-actions">
+            <button class="open-file-button" type="button" data-pdf="assets/vehicle-release-instruction.png" data-pdf-title="提车指令 / Release Instruction"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看提车指令</button>
+            <button class="open-file-button" type="button" data-pdf="assets/MOSTAFA-MAGDY-recovery-DXB-68130.pdf" data-pdf-title="MOSTAFA MAGDY 提车人信息"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>查看提车人信息</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="training-panel" data-training-panel="checks" aria-labelledby="checksTitle">
+      <div class="panel-head">
+        <div><span class="panel-kicker">03 / Control Points</span><h2 id="checksTitle">关键核对</h2><p>每一次放行前，都应回到车、单、人三条主线交叉验证。</p></div>
+      </div>
+      <div class="check-layout">
+        <div class="check-group">
+          <div class="check-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 17-2-2v-4l2.2-5h13.6l2.2 5v4l-2 2M5 11h14M7 14h.01M17 14h.01M6 17v2m12-2v2"/></svg><h3>车辆一致性</h3></div>
+          <ul class="check-list"><li>VIN 必须在 B/L、PL、BOE 和实车上逐字一致</li><li>车型、颜色、数量与单证描述一致</li><li>入库和出库都需拍摄车辆外观与仪表状态</li></ul>
+        </div>
+        <div class="check-group">
+          <div class="check-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 14h8m-8 4h5"/></svg><h3>文件闭环</h3></div>
+          <ul class="check-list"><li>“已到港”不等于“可提车”，必须先取得 D/O</li><li>客户出区 BOE 必须回传仓库并完成审核</li><li>任何缺失文件都不应通过口头确认替代</li></ul>
+        </div>
+        <div class="check-group">
+          <div class="check-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M17 11l2 2 4-4"/></svg><h3>交付身份</h3></div>
+          <ul class="check-list"><li>核对提车人护照、姓名、电话与放车指令</li><li>现场核对钥匙、VIN 与车辆状态后再交付</li><li>保留签字、时间、照片和异常说明作为证据</li></ul>
+        </div>
+      </div>
+      <div class="risk-strip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3zM12 9v5m0 3h.01"/></svg>
+        <div><strong>最终原则</strong><p>车辆、海关文件、仓库指令和提车人信息未形成完整闭环时，不得放车。真实材料仅用于内部培训演示。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle" hidden>
+    <div class="pdf-shell">
+      <div class="pdf-toolbar">
+        <div class="pdf-title"><strong id="pdfTitle">文件预览</strong><span>原始文件 · 可使用浏览器工具缩放、滚动和下载</span></div>
+        <div class="pdf-actions">
+          <a id="openPdfLink" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg><span>单独打开原文件</span></a>
+          <button id="closePdfButton" type="button" aria-label="关闭文件预览" title="关闭"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <iframe id="pdfViewer" title="原始 PDF 文件预览" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const steps = [
+        {
+          label: 'ARRIVAL', title: '车辆抵达杰贝阿里港', state: '车辆抵港',
+          description: '车辆卸至码头堆场，根据提单核对到港车辆。', owner: '船公司 / 码头',
+          input: '电放提单', output: '车辆进入码头堆场',
+          tip: '确认船名、B/L No.、VIN、件数和卸货港完全一致。',
+          materials: [
+            { relation: '核对材料', title: 'LIJEB125AD021 电放提单', file: 'assets/LIJEB125AD021-surrendered-bl.pdf' }
+          ],
+          note: '此节点仅用提单核对到港车辆；提单在下一节点用于换取 D/O。'
+        },
+        {
+          label: 'DELIVERY ORDER', title: '向船公司换取 Delivery Order', state: '换取 D/O',
+          description: '货代或仓库凭 B/L 和授权文件换取提货单。', owner: '货代 / 仓库',
+          input: 'B/L、授权文件', output: '取得 D/O 正本',
+          tip: '没有 D/O，不应把“已到港”理解为“可提车”。',
+          materials: [
+            { relation: '使用材料', title: 'LIJEB125AD021 电放提单', file: 'assets/LIJEB125AD021-surrendered-bl.pdf' },
+            { relation: '使用材料', title: 'LIJEB105AB030 D/O 授权文件', file: 'assets/LIJEB105AB030-do-authorization-sample.pdf', sampleLabel: '其他车辆样例' },
+            { relation: '本节点产出', title: 'Delivery Order 公开空白样表', file: 'assets/public-delivery-order-sample.pdf', sampleLabel: '公开空白样表' }
+          ],
+          note: '授权文件为 LIJEB105AB030 其他车辆样例；D/O 为 Cargo Transport, Inc. 公开空白样表。'
+        },
+        {
+          label: 'INBOUND BOE', title: '完成保税入区申报', state: '入区申报',
+          description: '报关代理依据提货与货物资料向海关申报保税入区。', owner: '报关代理 / 海关',
+          input: 'PL、Invoice、D/O', output: '生成入区 BOE',
+          tip: '申报类型必须属于保税入区，不等于已完成进口缴税。',
+          materials: [
+            { relation: '使用材料', title: 'LIJEB125AD021 Packing List', file: 'assets/LIJEB125AD021-pl.pdf' },
+            { relation: '使用材料', title: 'Delivery Order 公开空白样表', file: 'assets/public-delivery-order-sample.pdf', sampleLabel: '公开空白样表' },
+            { relation: '本节点产出', title: '3020003597726 入区 BOE', file: 'assets/3020003597726-inbound-boe-sample.pdf', sampleLabel: '其他车辆样例' }
+          ],
+          note: '入区 BOE 样例为 WEY 高山 3 台车的 FZ Transit In，不与极氪 9X 案例信息混用。'
+        },
+        {
+          label: 'WAREHOUSING', title: '完成转运、验收与入库', state: '保税在库',
+          description: '车辆根据入区 BOE 转运至仓库，仓库核对实车与 PL。', owner: '转运方 / 保税仓',
+          input: '车辆、入区 BOE、PL', output: '车辆转为保税在库',
+          tip: '逐车核对 VIN、数量和外观，任何异常必须拍照并留痕。',
+          materials: [
+            { relation: '使用材料', title: '3020003597726 入区 BOE', file: 'assets/3020003597726-inbound-boe-sample.pdf', sampleLabel: '其他车辆样例' },
+            { relation: '核对材料', title: 'LIJEB125AD021 Packing List', file: 'assets/LIJEB125AD021-pl.pdf' }
+          ],
+          note: '入区 BOE 是保税转运依据；PL 中的 VIN 必须与实车逐字一致。'
+        },
+        {
+          label: 'CUSTOMER DOCS', title: '准备客户资料并出具商业单据', state: '待客户清关',
+          description: '确认客户全款与受让方资质，仓库出具客户清关所需单据。', owner: '客户 / 仓库',
+          input: '全款确认、受让方名称、营业执照', output: 'PL / Invoice / Delivery Advice',
+          tip: '营业执照名称应与受让方及后续 BOE 主体一致。',
+          materials: [
+            { relation: '客户提供', title: 'NEW STYLE LOGISTICS L.L.C (BRANCH) 营业执照', file: 'assets/new-style-logistics-business-license.pdf' },
+            { relation: '本节点产出', title: 'LIJEB125AD021 PL / Invoice / Delivery Advice', file: 'assets/LIJEB125AD021-pl-inv-da.pdf' }
+          ],
+          note: '营业执照是客户资料；商业单据是本节点出具给客户的后续清关资料。'
+        },
+        {
+          label: 'OUTBOUND BOE', title: '客户清关并回传出区 BOE', state: 'BOE 待审核',
+          description: '客户使用商业单据申报，将出区 BOE 回传仓库审核。', owner: '客户 / 报关代理 / 仓库',
+          input: 'PL、Invoice、Delivery Advice', output: '出区 BOE 审核通过',
+          tip: '回传 BOE 未经仓库审核，不得进入提车授权环节。',
+          materials: [
+            { relation: '使用材料', title: 'LIJEB125AD021 PL / Invoice / Delivery Advice', file: 'assets/LIJEB125AD021-pl-inv-da.pdf' },
+            { relation: '回传审核', title: '5020003633626 出区 BOE', file: 'assets/5020003633626-outbound-boe.pdf' }
+          ],
+          note: '商业单据是清关输入；出区 BOE 是客户申报后必须回传仓库的审核文件。'
+        },
+        {
+          label: 'HANDOVER', title: '核验提车授权并完成交付', state: '车辆已出库',
+          description: '仓库核验提车人身份与放车授权，现场完成车辆交付。', owner: '仓库 / 提车人',
+          input: '已审核 BOE、提车指令、提车人信息', output: '车辆完成出库交付',
+          tip: '再次核对提车人、VIN、钥匙和车辆外观，并留存签字记录。',
+          materials: [
+            { relation: '放车依据', title: '5020003633626 出区 BOE', file: 'assets/5020003633626-outbound-boe.pdf' },
+            { relation: '客户提供', title: 'MOSTAFA MAGDY 提车人信息', file: 'assets/MOSTAFA-MAGDY-recovery-DXB-68130.pdf' },
+            { relation: '授权材料', title: '提车指令 / Release Instruction', file: 'assets/vehicle-release-instruction.png' }
+          ],
+          note: '出区 BOE 是放车依据，提车人信息来自客户，提车指令是仓库执行放车的授权材料。'
+        }
+      ];
+
+      const elements = {
+        nodes: [...document.querySelectorAll('[data-process-step]')],
+        materialCards: [...document.querySelectorAll('[data-material-index]')],
+        processTrack: document.getElementById('processTrack'),
+        processScroller: document.getElementById('processScroller'),
+        trackProgress: document.getElementById('trackProgress'),
+        consoleState: document.getElementById('consoleState'),
+        stageLabel: document.getElementById('stageLabel'),
+        stageTitle: document.getElementById('stageTitle'),
+        stageDescription: document.getElementById('stageDescription'),
+        stageOwner: document.getElementById('stageOwner'),
+        stageInput: document.getElementById('stageInput'),
+        stageOutput: document.getElementById('stageOutput'),
+        stageTip: document.getElementById('stageTip'),
+        stepNumber: document.getElementById('stepNumber'),
+        currentMaterialStatus: document.getElementById('currentMaterialStatus'),
+        stepAttachments: document.getElementById('stepAttachments'),
+        currentMaterialNote: document.getElementById('currentMaterialNote'),
+        resetButton: document.getElementById('resetButton'),
+        previousButton: document.getElementById('previousButton'),
+        playButton: document.getElementById('playButton'),
+        nextButton: document.getElementById('nextButton'),
+        playIcon: document.getElementById('playIcon'),
+        controlState: document.getElementById('controlState'),
+        controlHint: document.getElementById('controlHint'),
+        pdfModal: document.getElementById('pdfModal'),
+        pdfViewer: document.getElementById('pdfViewer'),
+        pdfTitle: document.getElementById('pdfTitle'),
+        openPdfLink: document.getElementById('openPdfLink'),
+        closePdfButton: document.getElementById('closePdfButton')
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let currentIndex = 0;
+      let playbackTimer = null;
+      let lastFocusedElement = null;
+
+      const openPdf = (pdf, title) => {
+        if (!pdf) return;
+        lastFocusedElement = document.activeElement;
+        elements.pdfTitle.textContent = title;
+        elements.pdfViewer.src = pdf;
+        elements.openPdfLink.href = pdf;
+        elements.pdfModal.hidden = false;
+        requestAnimationFrame(() => elements.pdfModal.classList.add('is-open'));
+        document.body.style.overflow = 'hidden';
+        elements.closePdfButton.focus();
+      };
+
+      const closePdf = () => {
+        elements.pdfModal.classList.remove('is-open');
+        elements.pdfModal.hidden = true;
+        elements.pdfViewer.src = 'about:blank';
+        document.body.style.overflow = '';
+        if (lastFocusedElement) lastFocusedElement.focus();
+      };
+
+      const stopPlayback = () => {
+        if (playbackTimer) window.clearInterval(playbackTimer);
+        playbackTimer = null;
+        elements.controlState.textContent = '人工控制';
+        elements.playButton.setAttribute('title', '播放流程');
+        elements.playButton.setAttribute('aria-label', '播放流程');
+        elements.playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+
+      const updateMarker = (index, shouldScroll) => {
+        const activeNode = elements.nodes[index];
+        const nodeCenter = activeNode.offsetLeft + activeNode.offsetWidth / 2;
+        const firstCenter = elements.nodes[0].offsetLeft + elements.nodes[0].offsetWidth / 2;
+        elements.processTrack.style.setProperty('--vehicle-x', `${nodeCenter}px`);
+        elements.trackProgress.style.left = `${firstCenter}px`;
+        elements.trackProgress.style.width = `${Math.max(0, nodeCenter - firstCenter)}px`;
+        if (shouldScroll && elements.processScroller.scrollWidth > elements.processScroller.clientWidth) {
+          elements.processScroller.scrollTo({
+            left: Math.max(0, nodeCenter - elements.processScroller.clientWidth / 2),
+            behavior: reducedMotion.matches ? 'auto' : 'smooth'
+          });
+        }
+      };
+
+      const createMaterialButton = (material) => {
+        const button = document.createElement('button');
+        button.className = 'file-focus';
+        button.type = 'button';
+
+        const relation = document.createElement('span');
+        relation.className = 'material-relation';
+        relation.textContent = material.relation;
+
+        const icon = document.createElement('span');
+        icon.className = 'file-icon';
+        icon.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 14h8m-8 4h5"/></svg>';
+
+        const copy = document.createElement('span');
+        copy.className = 'file-copy';
+        const title = document.createElement('strong');
+        title.textContent = material.title;
+        const action = document.createElement('span');
+        const fileType = material.file.endsWith('.pdf') ? 'PDF' : '图片';
+        action.textContent = `${material.sampleLabel ? `${material.sampleLabel} · ` : ''}点击查看原始${fileType}`;
+        copy.append(title, action);
+        button.append(relation, icon, copy);
+        button.addEventListener('click', () => openPdf(material.file, material.title));
+        return button;
+      };
+
+      const selectStep = (index, manual = false) => {
+        currentIndex = Math.max(0, Math.min(steps.length - 1, index));
+        if (manual) stopPlayback();
+        const step = steps[currentIndex];
+        const displayIndex = String(currentIndex + 1).padStart(2, '0');
+
+        elements.consoleState.textContent = step.state;
+        elements.stageLabel.textContent = `STEP ${displayIndex} / ${step.label}`;
+        elements.stageTitle.textContent = step.title;
+        elements.stageDescription.textContent = step.description;
+        elements.stageOwner.textContent = step.owner;
+        elements.stageInput.textContent = step.input;
+        elements.stageOutput.textContent = step.output;
+        elements.stageTip.textContent = step.tip;
+        elements.stepNumber.textContent = displayIndex;
+        elements.controlHint.textContent = `节点 ${currentIndex + 1} / ${steps.length}`;
+        elements.currentMaterialNote.textContent = step.note;
+        elements.previousButton.disabled = currentIndex === 0;
+        elements.nextButton.disabled = currentIndex === steps.length - 1;
+
+        elements.nodes.forEach((node, nodeIndex) => {
+          node.classList.toggle('is-complete', nodeIndex < currentIndex);
+          node.classList.toggle('is-active', nodeIndex === currentIndex);
+          node.setAttribute('aria-current', nodeIndex === currentIndex ? 'step' : 'false');
+        });
+        elements.materialCards.forEach((card, cardIndex) => card.classList.toggle('is-current', cardIndex === currentIndex));
+
+        elements.currentMaterialStatus.textContent = `${step.materials.length} 份关联材料`;
+        elements.currentMaterialStatus.classList.remove('is-missing', 'is-sample');
+        elements.stepAttachments.replaceChildren(...step.materials.map(createMaterialButton));
+
+        requestAnimationFrame(() => updateMarker(currentIndex, manual));
+      };
+
+      const startPlayback = () => {
+        if (playbackTimer) {
+          stopPlayback();
+          return;
+        }
+        if (currentIndex === steps.length - 1) selectStep(0);
+        elements.controlState.textContent = '自动演示中';
+        elements.playButton.setAttribute('title', '暂停流程');
+        elements.playButton.setAttribute('aria-label', '暂停流程');
+        elements.playIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+        playbackTimer = window.setInterval(() => {
+          if (currentIndex >= steps.length - 1) {
+            stopPlayback();
+            return;
+          }
+          selectStep(currentIndex + 1);
+        }, reducedMotion.matches ? 900 : 2200);
+      };
+
+      elements.nodes.forEach((button, index) => {
+        button.addEventListener('click', () => selectStep(index, true));
+      });
+      elements.resetButton.addEventListener('click', () => selectStep(0, true));
+      elements.previousButton.addEventListener('click', () => selectStep(currentIndex - 1, true));
+      elements.nextButton.addEventListener('click', () => selectStep(currentIndex + 1, true));
+      elements.playButton.addEventListener('click', startPlayback);
+      document.querySelectorAll('[data-pdf]').forEach((button) => {
+        button.addEventListener('click', () => openPdf(button.dataset.pdf, button.dataset.pdfTitle));
+      });
+      elements.closePdfButton.addEventListener('click', closePdf);
+      elements.pdfModal.addEventListener('click', (event) => {
+        if (event.target === elements.pdfModal) closePdf();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !elements.pdfModal.hidden) closePdf();
+      });
+      window.addEventListener('resize', () => updateMarker(currentIndex, false));
+
+      selectStep(0);
+    })();
+  </script>
+</body>
+</html>
